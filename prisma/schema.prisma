@@ -20,5 +20,5 @@ model User {
   tokenExpiry       DateTime?
 
   @@map("tbl_user")
-  @@schema("crud")
+  @@schema("crud")..
 }
