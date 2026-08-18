@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas = ["crud"]
+}
+model User {
+  id        String   @id @default(cuid())
+  name      String   @db.VarChar(100)
+  lastname  String   @db.VarChar(100)
+  dni       String   @db.VarChar(20) @unique
+  email     String   @db.VarChar(150) @unique
+  password  String   @db.Text
+  status    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("tbl_user")
+  @@schema("crud")
+}
